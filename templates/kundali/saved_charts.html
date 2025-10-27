@@ -1,0 +1,62 @@
+{% extends 'kundali/base.html' %}
+{% load static %}
+
+{% block title %}Saved Charts{% endblock %}
+
+{% block style %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .chart-card {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 1rem;
+        margin-bottom: 1rem;
+        transition: transform 0.2s;
+    }
+    .chart-card:hover {
+        transform: scale(1.02);
+    }
+    .chart-card a {
+        text-decoration: none;
+        color: #007bff;
+    }
+    .chart-card a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Saved Charts</h2>
+    {% comment %} {% if user.is_authenticated %} {% endcomment %}
+    <div class="row">
+        {% for chart in charts %}
+        <div class="col-md-4">
+            <div class="chart-card">
+                <h5><a href="{% url 'view_chart' chart.id %}">{{ chart.name }}</a></h5>
+                <p><strong>Date of Birth:</strong> {{ chart.dob|date:"d-m-Y" }}</p>
+                <p><strong>Time of Birth:</strong> {{ chart.tob }}</p>
+                <p><strong>Place:</strong> {{ chart.place.name }}</p>
+                <p><strong>Gender:</strong> {{ chart.gender }}</p>
+                <p><strong>Created by:</strong> {{ chart.username }}</p>
+                <p><strong>Created on:</strong> {{ chart.created_at|date:"d-m-Y H:i" }}</p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>No saved charts found.</p>
+        </div>
+        {% endfor %}
+    </div>
+    <a href="{% url 'input_chart' %}" class="btn btn-primary mt-3">Create New Chart</a>
+    {% comment %} {% else %}
+    <div class="alert alert-warning" role="alert">
+        Please log in to view your saved charts.
+    </div>
+    {% endif %} {% endcomment %}
+</div>
+{% endblock %}

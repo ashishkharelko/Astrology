@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Horoscope Input{% endblock %}
+
+{% block style %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .modal-content {
+        border-radius: 8px;
+    }
+    .error-message {
+        color: red;
+        font-size: 0.9em;
+        display: none;
+        margin-top: 0.25rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'saved_charts' %}" class="btn btn-secondary">View Saved Charts</a>
+                    {% endif %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2>Enter Horoscope Details</h2>
+            <!-- Horoscope Input Form -->
+            <form method="post" action="{% url 'details' %}" class="mb-4" id="horoscopeForm">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="name" name="name" value="{{ form_data.name }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="dob" class="form-label">Date of Birth (YYYY-MM-DD)</label>
+                    <input type="date" class="form-control" id="dob" name="dob" value="{{ form_data.dob }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="tob" class="form-label">Time of Birth (HH:MM)</label>
+                    <input type="time" class="form-control" id="tob" name="tob" value="{{ form_data.tob }}" required>
+                </div>
+                <div class="mb-3">
+                    <label for="gender" class="form-label">Gender</label>
+                    <select class="form-select" id="gender" name="gender" required>
+                        <option value="" {% if not form_data.gender %}selected{% endif %}>Select Gender</option>
+                        <option value="Male" {% if form_data.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if form_data.gender == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if form_data.gender == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="place_id" class="form-label">Place of Birth</label>
+                    <div class="input-group">
+                        <select class="form-select" id="place_id" name="place_id" required>
+                            <option value="">Select a Place</option>
+                            {% for place in places %}
+                                <option value="{{ place.id }}" {% if form_data.place_id|stringformat:"s" == place.id|stringformat:"s" %}selected{% endif %}>{{ place.name }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addPlaceModal">Add Place</button>
+                    </div>
+                </div>
+                <input type="hidden" id="latitude" name="latitude" value="{{ form_data.latitude }}">
+                <input type="hidden" id="longitude" name="longitude" value="{{ form_data.longitude }}">
+                <button type="submit" class="btn btn-primary">Generate Horoscope</button>
+            </form>
+
+            <!-- Error Message -->
+            {% if error_message %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error_message }}
+                </div>
+            {% endif %}
+
+            <!-- Add Place Modal -->
+            <div class="modal fade" id="addPlaceModal" tabindex="-1" aria-labelledby="addPlaceModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="addPlaceModalLabel">Add New Place</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="addPlaceForm">
+                                <div class="mb-3">
+                                    <label for="place_name" class="form-label">Place Name</label>
+                                    <input type="text" class="form-control" id="place_name" required>
+                                    <div class="error-message" id="place_name_error"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="place_latitude" class="form-label">Latitude (e.g., 28.7041)</label>
+                                    <input type="number" step="any" class="form-control" id="place_latitude" required>
+                                    <div class="error-message" id="place_latitude_error"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="place_longitude" class="form-label">Longitude (e.g., 77.1027)</label>
+                                    <input type="number" step="any" class="form-control" id="place_longitude" required>
+                                    <div class="error-message" id="place_longitude_error"></div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Place</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for AJAX -->
+    <script>
+        // Get CSRF token from meta tag for safety
+        function getCsrfToken() {
+            return document.querySelector('meta[name="csrf-token"]')?.content || 
+                   document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+        }
+
+        // Handle place selection
+        document.getElementById('place_id').addEventListener('change', function() {
+            const placeId = this.value;
+            console.log('Selected place ID:', placeId); // Debug
+            if (placeId) {
+                fetch(`/kundali/get-place/${placeId}/`, {
+                    method: 'GET',
+                    headers: {
+                        'X-CSRFToken': getCsrfToken()
+                    }
+                })
+                .then(response => {
+                    console.log('Fetch response status:', response.status); // Debug
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Received data:', data); // Debug
+                    if (data.error) {
+                        alert(data.error);
+                        document.getElementById('latitude').value = '';
+                        document.getElementById('longitude').value = '';
+                    } else {
+                        document.getElementById('latitude').value = data.latitude;
+                        document.getElementById('longitude').value = data.longitude;
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error fetching place details');
+                });
+            } else {
+                document.getElementById('latitude').value = '';
+                document.getElementById('longitude').value = '';
+            }
+        });
+
+        // Handle add place form submission
+        document.getElementById('addPlaceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('place_name').value.trim();
+            const latitude = document.getElementById('place_latitude').value;
+            const longitude = document.getElementById('place_longitude').value;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+
+            // Client-side validation
+            let valid = true;
+            if (!name) {
+                document.getElementById('place_name_error').textContent = 'Place name is required.';
+                document.getElementById('place_name_error').style.display = 'block';
+                valid = false;
+            }
+            if (!latitude || isNaN(latitude) || latitude < -90 || latitude > 90) {
+                document.getElementById('place_latitude_error').textContent = 'Enter a valid latitude (-90 to 90).';
+                document.getElementById('place_latitude_error').style.display = 'block';
+                valid = false;
+            }
+            if (!longitude || isNaN(longitude) || longitude < -180 || longitude > 180) {
+                document.getElementById('place_longitude_error').textContent = 'Enter a valid longitude (-180 to 180).';
+                document.getElementById('place_longitude_error').style.display = 'block';
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            console.log('Adding place:', { name, latitude, longitude }); // Debug
+            fetch('{% url "add_place" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: new URLSearchParams({
+                    'place_name': name,
+                    'latitude': latitude,
+                    'longitude': longitude
+                })
+            })
+            .then(response => {
+                console.log('Add place response status:', response.status); // Debug
+                if (!response.ok) throw new Error('Network response was not ok');
+                return response.json();
+            })
+            .then(data => {
+                console.log('Add place response:', data); // Debug
+                if (data.status === 'success') {
+                    const select = document.getElementById('place_id');
+                    const option = new Option(data.place_name, data.place_id, true, true);
+                    select.appendChild(option);
+                    document.getElementById('latitude').value = latitude;
+                    document.getElementById('longitude').value = longitude;
+                    bootstrap.Modal.getInstance(document.getElementById('addPlaceModal')).hide();
+                    document.getElementById('addPlaceForm').reset();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Add place error:', error);
+                alert('Error adding place');
+            });
+        });
+
+    document.getElementById('dob').addEventListener('change', function(e) {
+        let value = e.target.value;
+        if (value.match(/^\d{2}-\d{2}-\d{4}$/)) {
+            let [day, month, year] = value.split('-');
+            e.target.value = `${year}-${month}-${day}`;
+        }
+    });
+
+    </script>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% load static %}
+<div class="row justify-content-center mt-4">
+    <div class="col-12">
+        <div class="kp-section">
+            <h3 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Cuspal Table (Sub-Lord Analysis)</h3>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for cusp in kp_data.cusps %}
+                    <div class="col">
+                        <div class="card h-100" style="background-color: #e6fafa; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); {% if cusp.house == 1 %}border: 2px solid #007bff;{% endif %}">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Cusp {{ cusp.house }}{% if cusp.house == 1 %} (Ascendant){% endif %}</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table table-bordered table-sm">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Type</th>
+                                            <th>Name</th>
+                                            <th>Significator Houses</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- PL: Cuspal Sub-Lord (CSL) -->
+                                        <tr>
+                                            <td>PL</td>
+                                            <td>{{ cusp.sub_lord }}</td>
+                                            <td>
+                                                {% for significator in kp_data.significators %}
+                                                    {% if cusp.sub_lord in significator.A or cusp.sub_lord in significator.B or cusp.sub_lord in significator.C or cusp.sub_lord in significator.D %}
+                                                        {{ significator.house }}{% if not forloop.last %}, {% endif %}
+                                                    {% endif %}
+                                                {% empty %}
+                                                    None
+                                                {% endfor %}
+                                            </td>
+                                        </tr>
+                                        <!-- NL: Nakshatra Lord of CSL -->
+                                        <tr>
+                                            <td>NL</td>
+                                            <td>
+                                                {% for planet in kp_data.planets %}
+                                                    {% if planet.name == cusp.sub_lord %}
+                                                        {{ planet.nakshatra_lord }}
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                            <td>
+                                                {% for planet in kp_data.planets %}
+                                                    {% if planet.name == cusp.sub_lord %}
+                                                        {% for significator in kp_data.significators %}
+                                                            {% if planet.nakshatra_lord in significator.A or planet.nakshatra_lord in significator.B or planet.nakshatra_lord in significator.C or planet.nakshatra_lord in significator.D %}
+                                                                {{ significator.house }}{% if not forloop.last %}, {% endif %}
+                                                            {% endif %}
+                                                        {% empty %}
+                                                            None
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                        </tr>
+                                        <!-- SL: Sub-Lord of CSL -->
+                                        <tr>
+                                            <td>SL</td>
+                                            <td>
+                                                {% for planet in kp_data.planets %}
+                                                    {% if planet.name == cusp.sub_lord %}
+                                                        {{ planet.sub_lord }}
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                            <td>
+                                                {% for planet in kp_data.planets %}
+                                                    {% if planet.name == cusp.sub_lord %}
+                                                        {% for significator in kp_data.significators %}
+                                                            {% if planet.sub_lord in significator.A or planet.sub_lord in significator.B or planet.sub_lord in significator.C or planet.sub_lord in significator.D %}
+                                                                {{ significator.house }}{% if not forloop.last %}, {% endif %}
+                                                            {% endif %}
+                                                        {% empty %}
+                                                            None
+                                                        {% endfor %}
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>

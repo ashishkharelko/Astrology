@@ -1,0 +1,69 @@
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="kp-section">
+            <h3 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">KP and Nakshatra Nadi Analysis</h3>
+            <div class="row">
+                <!-- House Significators Table -->
+                <div class="col-md-6">
+                    <h4 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">House Significators (Nakshatra Nadi)</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-warning table-hover table-significators">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>House</th>
+                                    <th>A (Occupants)</th>
+                                    <th>B (Star Occupants)</th>
+                                    <th>C (House Lord Occupants)</th>
+                                    <th>D (Star of House Lord)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for significator in kp_data.significators %}
+                                    <tr>
+                                        <td>{{ significator.house }}</td>
+                                        <td>{{ significator.A|join:", " }}</td>
+                                        <td>{{ significator.B|join:", " }}</td>
+                                        <td>{{ significator.C|join:", " }}</td>
+                                        <td>{{ significator.D|join:", " }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- KP Chart Table -->
+                <div class="col-md-6">
+                    <h4 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">KP Chart</h4>
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-primary table-hover table-kp">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>House</th>
+                                    <th>Rashi</th>
+                                    <th>Degree</th>
+                                    <th>Nakshatra</th>
+                                    <th>Star Lord</th>
+                                    <th>Sub Lord</th>
+                                    <th>Sub-Sub Lord</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cusp in kp_data.cusps %}
+                                    <tr>
+                                        <td>{{ cusp.house }}</td>
+                                        <td>{{ cusp.rashi }}</td>
+                                        <td>{{ cusp.degree }}° {{ cusp.minutes }}' {{ cusp.seconds }}"</td>
+                                        <td>{{ cusp.nakshatra }}</td>
+                                        <td>{{ cusp.nakshatra_lord }}</td>
+                                        <td>{{ cusp.sub_lord }}</td>
+                                        <td>{{ cusp.sub_sub_lord }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

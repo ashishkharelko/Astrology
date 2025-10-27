@@ -1,0 +1,81 @@
+<div class="modal fade" id="dashaModal" tabindex="-1" aria-labelledby="dashaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="dashaModalLabel">Vimshottari Dasha</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Mahadasha -->
+                <h6>Mahadasha</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Planet</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dasha in dasha_data.mahadasha %}
+                                <tr {% if dasha.is_current %} class="current-dasha"{% endif %}>
+                                    <td>{{ dasha.planet }}</td>
+                                    <td>{{ dasha.start_date }}</td>
+                                    <td>{{ dasha.end_date }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Antardasha -->
+                <h6>Antardasha</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Planet</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dasha in dasha_data.antardasha %}
+                                <tr {% if dasha.is_current %} class="current-dasha"{% endif %}>
+                                    <td>{{ dasha.planet }}</td>
+                                    <td>{{ dasha.start_date }}</td>
+                                    <td>{{ dasha.end_date }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pratyantardasha -->
+                <h6>Pratyantardasha</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Planet</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for dasha in dasha_data.pratyantardasha %}
+                                <tr {% if dasha.is_current %} class="current-dasha"{% endif %}>
+                                    <td>{{ dasha.planet }}</td>
+                                    <td>{{ dasha.start_date }}</td>
+                                    <td>{{ dasha.end_date }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

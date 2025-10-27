@@ -1,0 +1,488 @@
+{% load static %}
+<div class="svg-container">
+    <div class="zoom-controls">
+        <button id="chalit-zoom-in" class="btn btn-primary">+</button>
+        <button id="chalit-zoom-out" class="btn btn-primary">-</button>
+        <button id="chalit-reset-zoom" class="btn btn-secondary">↻</button>
+    </div>
+    <svg viewBox="0 0 1000 1000" class="chalit-svg " id="chalit-svg">
+        <defs>
+            <clipPath id="clip-house1">
+                <use xlink:href="#chalit-house1"/>
+            </clipPath>
+            <clipPath id="clip-house2">
+                <use xlink:href="#chalit-house2"/>
+            </clipPath>
+            <clipPath id="clip-house3">
+                <use xlink:href="#chalit-house3"/>
+            </clipPath>
+            <clipPath id="clip-house4">
+                <use xlink:href="#chalit-house4"/>
+            </clipPath>
+            <clipPath id="clip-house5">
+                <use xlink:href="#chalit-house5"/>
+            </clipPath>
+            <clipPath id="clip-house6">
+                <use xlink:href="#chalit-house6"/>
+            </clipPath>
+            <clipPath id="clip-house7">
+                <use xlink:href="#chalit-house7"/>
+            </clipPath>
+            <clipPath id="clip-house8">
+                <use xlink:href="#chalit-house8"/>
+            </clipPath>
+            <clipPath id="clip-house9">
+                <use xlink:href="#chalit-house9"/>
+            </clipPath>
+            <clipPath id="clip-house10">
+                <use xlink:href="#chalit-house10"/>
+            </clipPath>
+            <clipPath id="clip-house11">
+                <use xlink:href="#chalit-house11"/>
+            </clipPath>
+            <clipPath id="clip-house12">
+                <use xlink:href="#chalit-house12"/>
+            </clipPath>
+        </defs>
+        <text x="50" y="500" font-size="35" fill="black" font-weight="bold" text-anchor="middle" transform="rotate(-90, 50, 500)">Nirayana Cusp Chart (भाव चलित कुंडली)</text>
+        <!-- House 1 -->
+        <polygon points="512 128,320 320,512 512,704 320" style="fill: lightyellow; stroke: black; stroke-width: 1" id="chalit-house1"/>
+        <text x="512" y="458" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.0.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.0.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.0.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.0.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.0.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.0.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.0.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.0.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.0.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.0.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.0.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.0.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="512" y="378" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="1" clip-path="url(#clip-house1)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 1 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 2 -->
+        <polygon points="128 128,320 320,512 128" style="fill: azure; stroke: black; stroke-width: 1" id="chalit-house2"/>
+        <text x="320" y="280" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.1.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.1.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.1.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.1.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.1.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.1.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.1.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.1.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.1.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.1.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.1.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.1.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="320" y="212" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="2" clip-path="url(#clip-house2)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 2 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 3 -->
+        <polygon points="128 512,320 320,128 128" style="fill: beige; stroke: black; stroke-width: 1" id="chalit-house3"/>
+        <text x="290" y="320" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.2.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.2.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.2.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.2.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.2.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.2.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.2.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.2.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.2.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.2.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.2.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.2.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="192" y="270" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="3" clip-path="url(#clip-house3)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 3 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 4 -->
+        <polygon points="320 320,128 512,320 704,512 512" style="fill: ivory; stroke: black; stroke-width: 1" id="chalit-house4"/>
+        <text x="320" y="680" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.3.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.3.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.3.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.3.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.3.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.3.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.3.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.3.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.3.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.3.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.3.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.3.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="320" y="558" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="4" clip-path="url(#clip-house4)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 4 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 5 -->
+        <polygon points="128 512,320 704,128 896" style="fill: lavender; stroke: black; stroke-width: 1" id="chalit-house5"/>
+        <text x="275" y="715" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.4.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.4.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.4.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.4.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.4.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.4.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.4.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.4.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.4.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.4.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.4.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.4.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="200" y="740" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="5" clip-path="url(#clip-house5)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 5 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 6 -->
+        <polygon points="128 896,320 704,512 896" style="fill: lightcyan; stroke: black; stroke-width: 1" id="chalit-house6"/>
+        <text x="320" y="740" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.5.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.5.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.5.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.5.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.5.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.5.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.5.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.5.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.5.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.5.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.5.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.5.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="320" y="820" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="6" clip-path="url(#clip-house6)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 6 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 7 -->
+        <polygon points="512 512,320 704,512 896,704 704" style="fill: palegreen; stroke: black; stroke-width: 1" id="chalit-house7"/>
+        <text x="365" y="720" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.6.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.6.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.6.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.6.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.6.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.6.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.6.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.6.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.6.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.6.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.6.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.6.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="512" y="750" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="7" clip-path="url(#clip-house7)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 7 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 8 -->
+        <polygon points="512 896,704 704,896 896" style="fill: paleturquoise; stroke: black; stroke-width: 1" id="chalit-house8"/>
+        <text x="704" y="740" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.7.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.7.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.7.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.7.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.7.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.7.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.7.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.7.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.7.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.7.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.7.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.7.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="704" y="840" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="8" clip-path="url(#clip-house8)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 8 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 9 -->
+        <polygon points="896 512,704 704,896 896" style="fill: pink; stroke: black; stroke-width: 1" id="chalit-house9"/>
+        <text x="750" y="720" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.8.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.8.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.8.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.8.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.8.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.8.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.8.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.8.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.8.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.8.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.8.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.8.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="820" y="700" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="9" clip-path="url(#clip-house9)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 9 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 10 -->
+        <polygon points="704 320,896 512,704 704,512 512" style="fill: wheat; stroke: black; stroke-width: 1" id="chalit-house10"/>
+        <text x="700" y="670" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.9.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.9.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.9.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.9.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.9.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.9.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.9.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.9.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.9.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.9.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.9.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.9.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="704" y="558" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="10" clip-path="url(#clip-house10)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 10 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 11 -->
+        <polygon points="896 128,704 320,896 512" style="fill: silver; stroke: black; stroke-width: 1" id="chalit-house11"/>
+        <text x="750" y="320" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.10.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.10.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.10.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.10.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.10.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.10.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.10.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.10.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.10.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.10.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.10.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.10.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="822" y="330" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="11" clip-path="url(#clip-house11)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 11 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+        <!-- House 12 -->
+        <polygon points="512 128,704 320,896 128" style="fill: lightblue; stroke: black; stroke-width: 1" id="chalit-house12"/>
+        <text x="704" y="280" font-size="28" font-weight="bold" fill="green" text-anchor="middle" class="house-number">
+            {% if kp_data.cusps.11.rashi == 'Aries' %}1
+            {% elif kp_data.cusps.11.rashi == 'Taurus' %}2
+            {% elif kp_data.cusps.11.rashi == 'Gemini' %}3
+            {% elif kp_data.cusps.11.rashi == 'Cancer' %}4
+            {% elif kp_data.cusps.11.rashi == 'Leo' %}5
+            {% elif kp_data.cusps.11.rashi == 'Virgo' %}6
+            {% elif kp_data.cusps.11.rashi == 'Libra' %}7
+            {% elif kp_data.cusps.11.rashi == 'Scorpio' %}8
+            {% elif kp_data.cusps.11.rashi == 'Sagittarius' %}9
+            {% elif kp_data.cusps.11.rashi == 'Capricorn' %}10
+            {% elif kp_data.cusps.11.rashi == 'Aquarius' %}11
+            {% elif kp_data.cusps.11.rashi == 'Pisces' %}12
+            {% endif %}
+        </text>
+        <text x="704" y="182" font-size="28" font-weight="bold" fill="red" text-anchor="middle" class="planet-text" data-house="12" clip-path="url(#clip-house12)">
+            {% for planet in kp_data.planets %}
+                {% if planet.house == 12 %}
+                    {% if planet.name == 'Ascendant' %}Asc{% else %}{{ planet.name }}{% endif %}{% if not forloop.last %},{% endif %}
+                {% endif %}
+            {% endfor %}
+        </text>
+    </svg>
+</div>
+
+<style>
+.svg-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+}
+
+.chalit-svg {
+    width: 100%;
+    height: auto;
+}
+
+.planet-text, .house-number {
+    font-family: 'Arial Unicode MS', Arial, sans-serif;
+    dominant-baseline: middle;
+    transition: transform 0.2s ease;
+}
+
+.planet-text:hover {
+    transform: scale(1.2);
+    transform-origin: center;
+}
+
+.zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const svg = document.getElementById('chalit-svg');
+    const planetTexts = document.querySelectorAll('.planet-text');
+
+    function wrapText() {
+        planetTexts.forEach(text => {
+            const houseId = `chalit-house${text.getAttribute('data-house')}`;
+            const polygon = document.getElementById(houseId);
+            if (!polygon) return;
+
+            // Get polygon bounding box
+            const bbox = polygon.getBBox();
+            const maxWidth = bbox.width * 0.8;
+            const maxHeight = bbox.height * 0.8;
+            const x = parseFloat(text.getAttribute('x'));
+            let fontSize = parseFloat(text.getAttribute('font-size')) || 28;
+
+            // Get text content
+            const textContent = text.textContent.trim();
+            const words = textContent.split(',').filter(word => word.trim());
+
+            // Clear existing text content
+            text.textContent = '';
+
+            // Create temporary text element to measure width
+            const tempText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            tempText.setctreeElement('font-size', fontSize);
+            tempText.setAttribute('font-family', 'Arial Unicode MS, Arial, sans-serif');
+            tempText.setAttribute('font-weight', 'bold');
+            tempText.style.visibility = 'hidden';
+            svg.appendChild(tempText);
+
+            // Split words into lines
+            let lines = [];
+            let currentLine = [];
+            let currentWidth = 0;
+
+            words.forEach(word => {
+                const testLine = [...currentLine, word].join(',');
+                tempText.textContent = testLine;
+                const textWidth = tempText.getComputedTextLength();
+                if (textWidth <= maxWidth || currentLine.length === 0) {
+                    currentLine.push(word);
+                    currentWidth = textWidth;
+                } else {
+                    lines.push(currentLine.join(','));
+                    currentLine = [word];
+                    tempText.textContent = word;
+                    currentWidth = tempText.getComputedTextLength();
+                }
+            });
+            if (currentLine.length > 0) {
+                lines.push(currentLine.join(','));
+            }
+
+            // Remove temporary text
+            svg.removeChild(tempText);
+
+            // Check if text fits vertically
+            const lineHeight = fontSize * 1.2;
+            let totalHeight = lines.length * lineHeight;
+            if (totalHeight > maxHeight) {
+                fontSize = Math.floor((maxHeight / lines.length) / 1.2);
+                fontSize = Math.max(fontSize, 16);
+                text.setAttribute('font-size', fontSize);
+            }
+
+            // Create tspans for each line
+            lines.forEach((line, index) => {
+                const tspan = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+                tspan.setAttribute('x', x);
+                tspan.setAttribute('dy', index === 0 ? 0 : lineHeight);
+                tspan.textContent = line;
+                text.appendChild(tspan);
+            });
+
+            // Center text vertically within polygon
+            const textBbox = text.getBBox();
+            const textHeight = textBbox.height;
+            const centerY = bbox.y + (bbox.height - textHeight) / 2;
+            text.setAttribute('y', centerY + fontSize * 0.8);
+        });
+    }
+
+    // Initial text wrapping
+    wrapText();
+
+    // Update text on zoom
+    let timeout;
+    const updateTextOnZoom = () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(wrapText, 100);
+    };
+
+    // Zoom event listeners
+    document.getElementById('chalit-zoom-in').addEventListener('click', () => {
+        const currentScale = svg.getAttribute('data-scale') || 1;
+        const newScale = parseFloat(currentScale) * 1.1;
+        svg.style.transform = `scale(${newScale})`;
+        svg.setAttribute('data-scale', newScale);
+        updateTextOnZoom();
+    });
+
+    document.getElementById('chalit-zoom-out').addEventListener('click', () => {
+        const currentScale = svg.getAttribute('data-scale') || 1;
+        const newScale = parseFloat(currentScale) / 1.1;
+        svg.style.transform = `scale(${newScale})`;
+        svg.setAttribute('data-scale', newScale);
+        updateTextOnZoom();
+    });
+
+    document.getElementById('chalit-reset-zoom').addEventListener('click', () => {
+        svg.style.transform = 'scale(1)';
+        svg.setAttribute('data-scale', 1);
+        updateTextOnZoom();
+    });
+});
+</script>

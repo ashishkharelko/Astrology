@@ -1,0 +1,239 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\geometry{margin=0.75in}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{noto}
+\definecolor{lavender}{RGB}{230,230,250}
+\definecolor{lightblue}{RGB}{231,243,254}
+\definecolor{lightgreen}{RGB}{212,237,218}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\renewcommand{\familydefault}{\sfdefault}
+
+\begin{document}
+
+% Covering Page with Designer Border
+\begin{titlepage}
+    \centering
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[blue, double, line width=2pt, rounded corners=10pt]
+            ([shift={(1cm,-1cm)}]current page.north west)
+            rectangle
+            ([shift={(-1cm,1cm)}]current page.south east);
+        \fill[blue!10] 
+            ([shift={(1.5cm,-1.5cm)}]current page.north west)
+            rectangle
+            ([shift={(-1.5cm,1.5cm)}]current page.south east);
+    \end{tikzpicture}
+    \vspace*{\fill}
+    \Huge \textcolor{blue}{Your Horoscope By Ashish Khare}
+    \vspace*{\fill}
+\end{titlepage}
+
+% Page 1: 2x2 Grid for Personal Info, Panchang, Horoscope, Chalit
+\section*{\textcolor{blue}{Overview}}
+\begin{minipage}{\textwidth}
+    \begin{minipage}[t]{0.45\textwidth}
+        \subsection*{\textcolor{blue}{Personal Information}}
+        \begin{tabularx}{\linewidth}{lX}
+            \toprule
+            \textbf{Field} & \textbf{Details} \\
+            \midrule
+            Name & Your name \\
+            Date of Birth & 1969-03-08 \\
+            Time of Birth & 13:45 IST \\
+            Latitude & 26.8467 N \\
+            Longitude & 80.9462 E \\
+            \bottomrule
+        \end{tabularx}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \subsection*{\textcolor{blue}{Panchang Details}}
+        \begin{tabularx}{\linewidth}{lX}
+            \toprule
+            \textbf{Field} & \textbf{Details} \\
+            \midrule
+            Tithi & {{ kp_data.panchang.tithi | default:"N/A" }} \\
+            Nakshatra & {{ kp_data.panchang.nakshatra | default:"N/A" }} \\
+            Yoga & {{ kp_data.panchang.yoga | default:"N/A" }} \\
+            Karana & {{ kp_data.panchang.karana | default:"N/A" }} \\
+            Sunrise & {{ kp_data.panchang.sunrise | default:"N/A" }} \\
+            Sunset & {{ kp_data.panchang.sunset | default:"N/A" }} \\
+            \bottomrule
+        \end{tabularx}
+    \end{minipage}
+\end{minipage}
+\vspace{0.5cm}
+\begin{minipage}{\textwidth}
+    \begin{minipage}[t]{0.45\textwidth}
+        \subsection*{\textcolor{blue}{Horoscope Chart}}
+        Placeholder for Horoscope SVG chart (not included in LaTeX due to image restrictions).
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.45\textwidth}
+        \subsection*{\textcolor{blue}{Chalit Chart}}
+        Placeholder for Chalit SVG chart (not included in LaTeX due to image restrictions).
+    \end{minipage}
+\end{minipage}
+\newpage
+
+% Page 2: House Significators
+\section*{\textcolor{blue}{House Significators}}
+\begin{tabularx}{\textwidth}{lXXXX}
+    \toprule
+    \rowcolor{lightblue}
+    \textbf{House} & \textbf{A (Occupants)} & \textbf{B (Star Occupants)} & \textbf{C (House Lord Occupants)} & \textbf{D (Star of House Lord)} \\
+    \midrule
+    {% for significator in kp_data.significators %}
+    {{ significator.house }} & {{ significator.A|join:", " }} & {{ significator.B|join:", " }} & {{ significator.C|join:", " }} & {{ significator.D|join:", " }} \\
+    {% endfor %}
+    \bottomrule
+\end{tabularx}
+\newpage
+
+% Page 3: KP Chart
+\section*{\textcolor{blue}{KP Chart}}
+\begin{tabularx}{\textwidth}{lXXXX}
+    \toprule
+    \rowcolor{lightgreen}
+    \textbf{House} & \textbf{A (Occupants)} & \textbf{B (Star Occupants)} & \textbf{C (House Lord Occupants)} & \textbf{D (Star of House Lord)} \\
+    \midrule
+    {% for significator in kp_data.significators %}
+    {{ significator.house }} & {{ significator.A|join:", " }} & {{ significator.B|join:", " }} & {{ significator.C|join:", " }} & {{ significator.D|join:", " }} \\
+    {% endfor %}
+    \bottomrule
+\end{tabularx}
+\newpage
+
+% Page 4: Planetary Positions
+\section*{\textcolor{blue}{Planetary Positions}}
+\begin{tabularx}{\textwidth}{lXXXX}
+    \toprule
+    \rowcolor{lavender}
+    \textbf{Planet} & \textbf{Sign} & \textbf{Degree} & \textbf{Nakshatra} & \textbf{Sub-Lord} \\
+    \midrule
+    {% for planet in kp_data.planets %}
+    {{ planet.name }} & {{ planet.sign }} & {{ planet.degree }} & {{ planet.nakshatra }} & {{ planet.sub_lord }} \\
+    {% endfor %}
+    \bottomrule
+\end{tabularx}
+\newpage
+
+% Page 5: Nakshatra Nadi (3x3 Table)
+\section*{\textcolor{blue}{Nakshatra Nadi (Planetary Analysis)}}
+{% for planet_group in kp_data.planets|slice:":9"|batch:3 %}
+\begin{tabular}{p{0.32\textwidth} p{0.32\textwidth} p{0.32\textwidth}}
+    \toprule
+    {% for planet in planet_group %}
+    \textbf{Planet: {{ planet.name }} ({{ planet.symbol }})} \\
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Name} \\
+        \midrule
+        PL & {{ planet.name }} \\
+        NL & {{ planet.nakshatra_lord }} \\
+        SL & {{ planet.sub_lord }} \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Significators} \\
+        \midrule
+        PL & {% for significator in kp_data.significators %}{% if planet.name in significator.A or planet.name in significator.B or planet.name in significator.C or planet.name in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %} \\
+        NL & {% for significator in kp_data.significators %}{% if planet.nakshatra_lord in significator.A or planet.nakshatra_lord in significator.B or planet.nakshatra_lord in significator.C or planet.nakshatra_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %} \\
+        SL & {% for significator in kp_data.significators %}{% if planet.sub_lord in significator.A or planet.sub_lord in significator.B or planet.sub_lord in significator.C or planet.sub_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %} \\
+        \bottomrule
+    \end{tabularx}
+    {% if not forloop.last %}&{% endif %}
+    {% endfor %}
+    {% if forloop.last and planet_group|length < 3 %}
+    {% for i in "x"|ljust:(3|sub:planet_group|length) %}
+    & \\
+    {% endfor %}
+    {% endif %}
+    \bottomrule
+\end{tabular}
+\vspace{0.5cm}
+{% endfor %}
+\newpage
+
+% Page 6: Cuspal Table (3x3 Table for first 9, then 3x1 for 10-12)
+\section*{\textcolor{blue}{Cuspal Table (Sub-Lord Analysis)}}
+{% for cusp_group in kp_data.cusps|slice:":9"|batch:3 %}
+\begin{tabular}{p{0.32\textwidth} p{0.32\textwidth} p{0.32\textwidth}}
+    \toprule
+    {% for cusp in cusp_group %}
+    \textbf{Cusp {{ cusp.house }}{% if cusp.house == 1 %} (Ascendant){% endif %}} \\
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Name} \\
+        \midrule
+        PL & {{ cusp.sub_lord }} \\
+        NL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{{ planet.nakshatra_lord }}{% endif %}{% endfor %} \\
+        SL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{{ planet.sub_lord }}{% endif %}{% endfor %} \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Significators} \\
+        \midrule
+        PL & {% for significator in kp_data.significators %}{% if cusp.sub_lord in significator.A or cusp.sub_lord in significator.B or cusp.sub_lord in significator.C or cusp.sub_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %} \\
+        NL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{% for significator in kp_data.significators %}{% if planet.nakshatra_lord in significator.A or planet.nakshatra_lord in significator.B or planet.nakshatra_lord in significator.C or planet.nakshatra_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %}{% endif %}{% endfor %} \\
+        SL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{% for significator in kp_data.significators %}{% if planet.sub_lord in significator.A or planet.sub_lord in significator.B or planet.sub_lord in significator.C or planet.sub_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %}{% endif %}{% endfor %} \\
+        \bottomrule
+    \end{tabularx}
+    {% if not forloop.last %}&{% endif %}
+    {% endfor %}
+    {% if forloop.last and cusp_group|length < 3 %}
+    {% for i in "x"|ljust:(3|sub:cusp_group|length) %}
+    & \\
+    {% endfor %}
+    {% endif %}
+    \bottomrule
+\end{tabular}
+\vspace{0.5cm}
+{% endfor %}
+{% if kp_data.cusps|length > 9 %}
+% Remaining cusps (10-12)
+\begin{tabular}{p{0.32\textwidth} p{0.32\textwidth} p{0.32\textwidth}}
+    \toprule
+    {% for cusp in kp_data.cusps|slice:"9:12" %}
+    \textbf{Cusp {{ cusp.house }}} \\
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Name} \\
+        \midrule
+        PL & {{ cusp.sub_lord }} \\
+        NL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{{ planet.nakshatra_lord }}{% endif %}{% endfor %} \\
+        SL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{{ planet.sub_lord }}{% endif %}{% endfor %} \\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{tabularx}{\linewidth}{lX}
+        \toprule
+        \textbf{Type} & \textbf{Significators} \\
+        \midrule
+        PL & {% for significator in kp_data.significators %}{% if cusp.sub_lord in significator.A or cusp.sub_lord in significator.B or cusp.sub_lord in significator.C or cusp.sub_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %} \\
+        NL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{% for significator in kp_data.significators %}{% if planet.nakshatra_lord in significator.A or planet.nakshatra_lord in significator.B or planet.nakshatra_lord in significator.C or planet.nakshatra_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %}{% endif %}{% endfor %} \\
+        SL & {% for planet in kp_data.planets %}{% if planet.name == cusp.sub_lord %}{% for significator in kp_data.significators %}{% if planet.sub_lord in significator.A or planet.sub_lord in significator.B or planet.sub_lord in significator.C or planet.sub_lord in significator.D %}{{ significator.house }}{% if not forloop.last %}, {% endif %}{% endif %}{% empty %}None{% endfor %}{% endif %}{% endfor %} \\
+        \bottomrule
+    \end{tabularx}
+    {% if not forloop.last %}&{% endif %}
+    {% endfor %}
+    {% for i in "x"|ljust:(3|sub:(kp_data.cusps|slice:"9:12"|length)) %}
+    & \\
+    {% endfor %}
+    \bottomrule
+\end{tabular}
+{% endif %}
+\newpage
+
+\end{document}

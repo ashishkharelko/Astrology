@@ -1,0 +1,175 @@
+{% extends 'kundali/base.html' %}
+{% load custom_tags %}
+{% load static %}
+
+{% block title %}Horoscope Details{% endblock %}
+
+{% block style %}
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .details-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .svg-container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 1rem;
+            {% comment %} margin-bottom: 2rem; {% endcomment %}
+            max-height: 600px;
+            overflow: auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .horoscope-svg, .chalit-svg {
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+            max-height: 600px;
+        }
+        .zoom-controls {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        .zoom-controls button {
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+        }
+        .kp-section {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        .table-responsive {
+            margin-top: 1rem;
+        }
+        .current-dasha {
+            background-color: #e6e6fa; /* Lavender */
+            font-weight: bold;
+        }
+        .table-significators {
+            background-color: #e7f3fe; /* Light blue for House Significators */
+        }
+        .table-kp {
+            background-color: #d4edda; /* Light green for KP Chart */
+        }
+        .print-button {
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 767px) {
+            .svg-container {
+                max-height: 400px;
+            }
+            .horoscope-svg, .chalit-svg {
+                max-height: 400px;
+            }
+            .col-md-6 {
+                margin-bottom: 1rem;
+            }
+        }
+        .bg-green-200 { background-color: #d4edda; }
+        .bg-green-300 { background-color: #c3e6cb; }
+        .bg-green-400 { background-color: #badbcc; }
+        .bg-red-200 { background-color: #f8d7da; }
+        .bg-red-300 { background-color: #f5c6cb; }
+        .bg-red-400 { background-color: #f1b0b7; }
+        .error-message {
+            color: #dc3545;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .back-link {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+    </style> 
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid mt-4">
+<button class="btn btn-primary print-button" onclick="window.print()">Print as PDF</button>
+<a href="{% url 'predictions' chart_id %}" class="inline-block px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">भविष्यवाणी देखें</a>        
+        {% include 'kundali/navigation.html' %}
+        
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                {% include 'kundali/personal_info.html' %}
+                <div class="mt-4">
+                    <a href="{% url 'panchang_details' %}" class="btn btn-primary">View Today's Panchang</a>
+                    {% if user.is_authenticated %}
+                    <a href="{% url 'saved_charts' %}" class="btn btn-secondary">View Saved Charts</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="row">
+            <div class="col-md-6">
+                {% include 'kundali/new_horoscope_svg.html' %}
+                {% include 'kundali/SouthIndian_rashi_Chart.html' %}
+            </div>
+            <div class="col-md-6">
+                {% include 'kundali/new_bhav_chalit_svg.html' %}
+                {% include 'kundali/SouthIndian_Bhav_chalit_chart.html' %}
+            </div>
+            </div>
+        </div>
+        <div class="row">     
+        <div class="col-md-12">
+            {% include 'kundali/nakshatra_nadi.html' %}
+        </div>
+        </div>
+        </div>
+        {% include 'kundali/cuspal_table.html' %}
+        {% include 'kundali/kp_analysis.html' %}
+        {% include 'kundali/planetary_details.html' %}
+        {% include 'kundali/dasha_modal.html' %}
+        {% include 'kundali/aspect_tables.html' %}
+        
+    </div>
+    <!-- Custom Zoom Script -->
+    
+    <script>
+        
+        function initZoom(svgId, zoomInId, zoomOutId, resetId) {
+            const svg = document.getElementById(svgId);
+            let scale = 1;
+            const zoomIn = document.getElementById(zoomInId);
+            const zoomOut = document.getElementById(zoomOutId);
+            const reset = document.getElementById(resetId);
+
+            zoomIn.addEventListener('click', () => {
+                scale += 0.1;
+                svg.style.transform = `scale(${scale})`;
+            });
+
+            zoomOut.addEventListener('click', () => {
+                scale = Math.max(0.1, scale - 0.1);
+                svg.style.transform = `scale(${scale})`;
+            });
+
+            reset.addEventListener('click', () => {
+                scale = 1;
+                svg.style.transform = `scale(${scale})`;
+            });
+        }
+
+        // Initialize zoom for both SVGs
+        initZoom('horoscope-svg', 'zoom-in', 'zoom-out', 'reset-zoom');
+        initZoom('chalit-svg', 'chalit-zoom-in', 'chalit-zoom-out', 'chalit-reset-zoom');
+    </script>
+{% endblock %}

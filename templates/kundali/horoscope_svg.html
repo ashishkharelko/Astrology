@@ -1,0 +1,106 @@
+<div class="svg-container">
+    <div class="zoom-controls">
+        <button id="zoom-in" class="btn btn-primary">+</button>
+        <button id="zoom-out" class="btn btn-primary">-</button>
+        <button id="reset-zoom" class="btn btn-secondary">↻</button>
+    </div>
+    <svg viewBox="0 0 1000 1000" class="horoscope-svg" id="horoscope-svg">
+        <text x="500" y="60" font-size="26" fill="black" font-weight="bold" text-anchor="middle">Your Horoscope (आपकी जन्मकुंडली)</text>
+        <!-- House 1 -->
+        <polygon points="512 128,320 320,512 512,704 320" style="fill: lightyellow; stroke: black; stroke-width: 1" id="house1"/>
+        <text x="512" y="358" font-size="20" fill="blue" text-anchor="middle">{{ house_data.1.rashi }}</text>
+        {% for planet in house_data.1.planets %}
+            <text x="512" y="{{ 384|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 2 -->
+        <polygon points="128 128,320 320,512 128" style="fill: azure; stroke: black; stroke-width: 1" id="house2"/>
+        <text x="320" y="192" font-size="20" fill="blue" text-anchor="middle">{{ house_data.2.rashi }}</text>
+        {% for planet in house_data.2.planets %}
+            <text x="320" y="{{ 218|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 3 -->
+        <polygon points="128 512,320 320,128 128" style="fill: beige; stroke: black; stroke-width: 1" id="house3"/>
+        <text x="192" y="300" font-size="20" fill="blue" text-anchor="middle">{{ house_data.3.rashi }}</text>
+        {% for planet in house_data.3.planets %}
+            <text x="192" y="{{ 325|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 4 -->
+        <polygon points="320 320,128 512,320 704,512 512" style="fill: ivory; stroke: black; stroke-width: 1" id="house4"/>
+        <text x="320" y="538" font-size="20" fill="blue" text-anchor="middle">{{ house_data.4.rashi }}</text>
+        {% for planet in house_data.4.planets %}
+            <text x="320" y="{{ 563|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 5 -->
+        <polygon points="128 512,320 704,128 896" style="fill: lavender; stroke: black; stroke-width: 1" id="house5"/>
+        <text x="200" y="720" font-size="20" fill="blue" text-anchor="middle">{{ house_data.5.rashi }}</text>
+        {% for planet in house_data.5.planets %}
+            <text x="200" y="{{ 745|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 6 -->
+        <polygon points="128 896,320 704,512 896" style="fill: lightcyan; stroke: black; stroke-width: 1" id="house6"/>
+        <text x="300" y="800" font-size="20" fill="blue" text-anchor="middle">{{ house_data.6.rashi }}</text>
+        {% for planet in house_data.6.planets %}
+            <text x="300" y="{{ 824|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 7 -->
+        <polygon points="512 512,320 704,512 896,704 704" style="fill: palegreen; stroke: black; stroke-width: 1" id="house7"/>
+        <text x="512" y="730" font-size="20" fill="blue" text-anchor="middle">{{ house_data.7.rashi }}</text>
+        {% for planet in house_data.7.planets %}
+            <text x="512" y="{{ 755|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 8 -->
+        <polygon points="512 896,704 704,896 896" style="fill: paleturquoise; stroke: black; stroke-width: 1" id="house8"/>
+        <text x="704" y="820" font-size="20" fill="blue" text-anchor="middle">{{ house_data.8.rashi }}</text>
+        {% for planet in house_data.8.planets %}
+            <text x="704" y="{{ 856|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 9 -->
+        <polygon points="896 512,704 704,896 896" style="fill: pink; stroke: black; stroke-width: 1" id="house9"/>
+        <text x="820" y="680" font-size="20" fill="blue" text-anchor="middle">{{ house_data.9.rashi }}</text>
+        {% for planet in house_data.9.planets %}
+            <text x="820" y="{{ 710|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 10 -->
+        <polygon points="704 320,896 512,704 704,512 512" style="fill: wheat; stroke: black; stroke-width: 1" id="house10"/>
+        <text x="704" y="538" font-size="20" fill="blue" text-anchor="middle">{{ house_data.10.rashi }}</text>
+        {% for planet in house_data.10.planets %}
+            <text x="704" y="{{ 563|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 11 -->
+        <polygon points="896 128,704 320,896 512" style="fill: silver; stroke: black; stroke-width: 1" id="house11"/>
+        <text x="822" y="300" font-size="20" fill="blue" text-anchor="middle">{{ house_data.11.rashi }}</text>
+        {% for planet in house_data.11.planets %}
+            <text x="822" y="{{ 321|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+        <!-- House 12 -->
+        <polygon points="512 128,704 320,896 128" style="fill: lightblue; stroke: black; stroke-width: 1" id="house12"/>
+        <text x="704" y="162" font-size="20" fill="blue" text-anchor="middle">{{ house_data.12.rashi }}</text>
+        {% for planet in house_data.12.planets %}
+            <text x="704" y="{{ 180|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0|add:forloop.counter0 }}" font-size="18" font-weight="bold" fill="green" text-anchor="middle">
+                {{ planet.symbol }} {{ planet.name }}: {{ planet.degree }}° {{ planet.minutes }}'{% if planet.retrograde %} R{% endif %}
+            </text>
+        {% endfor %}
+    </svg>
+</div>

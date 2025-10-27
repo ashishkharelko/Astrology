@@ -1,0 +1,41 @@
+<div class="row justify-content-center">
+    <div class="col-12">
+        <div class="kp-section">
+            <h3 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Planetary Details</h3>
+            <div class="table-kp">
+                <table  class="table table-bordered table-hover table-striped table-success text-center">
+  <thead>
+    <tr>
+      <th>Planet</th>
+      <th>Rashi</th>
+      <th>Rashi Lord</th>
+      <th>House</th>
+      <th>Degree</th>
+      <th>Nakshatra</th>
+      <th>Star Lord</th>
+      <th>Sub Lord</th>
+      <th>Sub-Sub Lord</th>
+      <th>Retrograde</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for planet in kp_data.planets %}
+    <tr>
+      <td>{{ planet.name }} <span class="h2">{{ planet.symbol }}</span></td>
+      <td>{{ planet.rashi }}</td>
+      <td>{{ planet.rashi_lord }}</td>
+      <td>{{ planet.house }}</td>
+      <td>{{ planet.degree }}° {{ planet.minutes }}' {{ planet.seconds }}"</td>
+      <td>{{ planet.nakshatra }}</td>
+      <td>{{ planet.nakshatra_lord }}</td>
+      <td>{{ planet.sub_lord }}</td>
+      <td>{{ planet.sub_sub_lord }}</td>
+      <td>{% if planet.retrograde %}R{% else %}-{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+            </div>
+        </div>
+    </div>
+</div>

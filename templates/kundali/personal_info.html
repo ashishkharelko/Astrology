@@ -1,0 +1,34 @@
+{% load custom_tags %}
+<div class="details-container">
+    {% comment %} <h2 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Horoscope Details</h2> {% endcomment %}
+    <h4 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Personal Information</h4>
+    <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>Name:</strong> {{ form_data.name }}</li>
+        <li class="list-group-item"><strong>Date of Birth:</strong> {{ form_data.dob|format_date_brit }}</li>
+        <li class="list-group-item"><strong>Time of Birth:</strong> {{ form_data.tob }}</li>
+        <li class="list-group-item"><strong>Gender:</strong> {{ form_data.gender }}</li>
+        <li class="list-group-item"><strong>Place:</strong> {{ form_data.place }}</li>
+<li class="list-group-item"><strong>Latitude:</strong> {{ form_data.latitude|floatformat:4 }} {% if form_data.latitude|floatformat:4 != "" %}({{ form_data.latitude|dms:"lat" }}){% endif %}</li>
+<li class="list-group-item"><strong>Longitude:</strong> {{ form_data.longitude|floatformat:4 }} {% if form_data.longitude|floatformat:4 != "" %}({{ form_data.longitude|dms:"lon" }}){% endif %}</li>
+
+        {% comment %} <li class="list-group-item"><strong>Latitude:</strong> {{ form_data.latitude }} </li>
+        <li class="list-group-item"><strong>Longitude:</strong> {{ form_data.longitude }}</li> {% endcomment %}
+    </ul>
+    <h4 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Panchang Details</h4>
+    <ul class="list-group mb-4">
+        <li class="list-group-item"><strong>Ayanamsa:</strong> {{ panchang_data.ayanamsa }}</li>
+        <li class="list-group-item"><strong>Tithi:</strong> {{ panchang_data.tithi }} ({{ panchang_data.paksha }} Paksha)</li>
+        <li class="list-group-item"><strong>Lagna (Ascendant):</strong> {{ panchang_data.lagna }}</li>
+        <li class="list-group-item"><strong>Vara (Day):</strong> {{ panchang_data.vara }}</li>
+        <li class="list-group-item"><strong>Nakshatra:</strong> {{ panchang_data.nakshatra }} (Pada {{ panchang_data.pada }})</li>
+        <li class="list-group-item"><strong>Gana:</strong> {{ panchang_data.gana }}</li>
+        <li class="list-group-item"><strong>Varna:</strong> {{ panchang_data.varna }}</li>
+        <li class="list-group-item"><strong>Yoni:</strong> {{ panchang_data.yoni }}</li>
+        <li class="list-group-item"><strong>Tatva (Element):</strong> {{ panchang_data.tatva }}</li>
+        <li class="list-group-item"><strong>Yoga:</strong> {{ panchang_data.yoga }}</li>
+        <li class="list-group-item"><strong>Karana:</strong> {{ panchang_data.karana }}</li>
+        <li class="list-group-item"><strong>Sunrise:</strong> {{ panchang_data.sunrise }}</li>
+        <li class="list-group-item"><strong>Sunset:</strong> {{ panchang_data.sunset }}</li>
+    </ul>
+    <a href="{% url 'chart' %}" class="btn btn-secondary mt-2">Edit Details</a>
+</div>

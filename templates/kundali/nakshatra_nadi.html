@@ -1,0 +1,53 @@
+{% load static %}
+<div class="row justify-content-center mt-4">
+    <div class="col-12">
+        <div class="kp-section">
+            <h3 class="text-3xl font-semibold mb-6 text-purple-900 border-b-2 border-purple-300 pb-2 flex items-center">Nakshatra Nadi (Planetary Analysis)</h3>
+            {% if planets_data %}
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for planet in planets_data %}
+                <div class="col">
+                    <div class="card h-100" style="background-color: #f0e6fa; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">{{ planet.name }} ({{ planet.symbol }})</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-bordered table-sm">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Name</th>
+                                        <th>Significator Houses</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>PL</td>
+                                        <td>{{ planet.name }} 
+                                            <span class="{% if planet.tenanted == 'Tenanted' %}text-danger{% else %}text-success{% endif %} fw-bold">({{ planet.tenanted }})</span>
+                                        </td>
+                                        <td>{{ planet.pl_houses }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>NL</td>
+                                        <td>{{ planet.nakshatra_lord }}</td>
+                                        <td>{{ planet.nl_houses }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>SL</td>
+                                        <td>{{ planet.sub_lord }}</td>
+                                        <td>{{ planet.sl_houses }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-warning mt-3">No planetary data available</div>
+            {% endif %}
+        </div>
+    </div>
+</div>

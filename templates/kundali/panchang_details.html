@@ -1,0 +1,395 @@
+{% extends 'kundali/base.html' %}
+{% load static %}
+
+{% block title %}Today's Panchang Details{% endblock %}
+
+{% block style %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .details-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+    .table-responsive {
+        margin-top: 1rem;
+    }
+
+    .auspicious {
+        background-color: #e6ffe6; /* Light green for auspicious periods */
+    }
+    .inauspicious {
+        background-color: #ffe6e6; /* Light red for inauspicious periods */
+    }
+    .modal-content {
+        border-radius: 8px;
+    }
+    .error-message {
+        color: red;
+        font-size: 0.9em;
+        display: none;
+        margin-top: 0.25rem;
+    }
+    @media (max-width: 767px) {
+        .col-md-6 {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="details-container">
+                <h2>Today's Panchang Details</h2>
+                <form method="post" action="{% url 'panchang_details' %}" class="mb-4" id="panchangForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="place_id" class="form-label">Select Place</label>
+                        <div class="input-group">
+                            <select class="form-select" id="place_id" name="place_id" required>
+                                <option value="">Select a Place</option>
+                                {% for place in places %}
+                                <option value="{{ place.id }}" {% if form_data.place_id|stringformat:"s" == place.id|stringformat:"s" %}selected{% endif %}>{{ place.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#addPlaceModal">Add Place</button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="latitude" class="form-label">Latitude</label>
+                        <input type="text" class="form-control" id="latitude" name="latitude" value="{{ form_data.latitude|default_if_none:'' }}" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="longitude" class="form-label">Longitude</label>
+                        <input type="text" class="form-control" id="longitude" name="longitude" value="{{ form_data.longitude|default_if_none:'' }}" readonly>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Show Panchang Details</button>
+                </form>
+
+                <!-- Error Message -->
+                {% if error_message %}
+                <div class="alert alert-danger" role="alert">
+                    {{ error_message }}
+                </div>
+                {% endif %}
+
+                <!-- Panchang and Muhurat Side by Side -->
+                {% if panchang_data %}
+                <h3 class="text-center bg-success text-white p-2">Panchang and Muhurat for {{ form_data.place|default:"Unknown Location" }} on {{ today|date:"d-m-Y" }}</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="text-center">Panchang</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-success ">
+                                <tr><th>Tithi</th><td>{{ panchang_data.tithi|default:"N/A" }} {% if panchang_data.paksha %}({{ panchang_data.paksha }}){% else %}(N/A){% endif %}</td></tr>
+                                <tr><th>Vara</th><td>{{ panchang_data.vara|default:"N/A" }}</td></tr>
+                                <tr><th>Nakshatra</th><td>{{ panchang_data.nakshatra|default:"N/A" }} {% if panchang_data.pada %}(Pada {{ panchang_data.pada }}){% else %}(Pada N/A){% endif %}</td></tr>
+                                <tr><th>Yoga</th><td>{{ panchang_data.yoga|default:"N/A" }}</td></tr>
+                                <tr><th>Karana</th><td>{{ panchang_data.karana|default:"N/A" }}</td></tr>
+                                <tr><th>Gana</th><td>{{ panchang_data.gana|default:"N/A" }}</td></tr>
+                                <tr><th>Varna</th><td>{{ panchang_data.varna|default:"N/A" }}</td></tr>
+                                <tr><th>Yoni</th><td>{{ panchang_data.yoni|default:"N/A" }}</td></tr>
+                                <tr><th>Tatva</th><td>{{ panchang_data.tatva|default:"N/A" }}</td></tr>
+                                <tr><th>Sunrise</th><td>{{ panchang_data.sunrise|default:"N/A" }}</td></tr>
+                                <tr><th>Sunset</th><td>{{ panchang_data.sunset|default:"N/A" }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-center">Muhurat</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-warning text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Auspicious</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for muhurat in panchang_data.muhurat %}
+                                    <tr class="{% if muhurat.auspicious %}auspicious{% else %}inauspicious{% endif %}">
+                                        <td>{{ muhurat.type|default:"N/A" }}</td>
+                                        <td>{{ muhurat.start|default:"N/A" }}</td>
+                                        <td>{{ muhurat.end|default:"N/A" }}</td>
+                                        <td>{{ muhurat.auspicious|yesno:"Yes,No" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4">No Muhurat available</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day and Night Hora Side by Side -->
+                <h3 class="text-center text-white bg-primary">Hora</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="text-center">Day Hora (Sunrise to Sunset)</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-danger text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Planet</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Auspicious</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for hora in panchang_data.hora.day_horas %}
+                                    <tr class="{% if hora.auspicious %}auspicious{% else %}inauspicious{% endif %}">
+                                        <td>{{ hora.planet|default:"N/A" }}</td>
+                                        <td>{{ hora.start|default:"N/A" }}</td>
+                                        <td>{{ hora.end|default:"N/A" }}</td>
+                                        <td>{{ hora.auspicious|yesno:"Yes,No" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4">No Day Hora available</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-center">Night Hora (Sunset to Next Sunrise)</h5>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-primary text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Planet</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Auspicious</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for hora in panchang_data.hora.night_horas %}
+                                    <tr class="{% if hora.auspicious %}auspicious{% else %}inauspicious{% endif %}">
+                                        <td>{{ hora.planet|default:"N/A" }}</td>
+                                        <td>{{ hora.start|default:"N/A" }}</td>
+                                        <td>{{ hora.end|default:"N/A" }}</td>
+                                        <td>{{ hora.auspicious|yesno:"Yes,No" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4">No Night Hora available</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day and Night Chaughadiya Side by Side -->
+                <h3 class="text-center text-white bg-primary">Chaughadiya</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4 class="text-center">Day Chaughadiya</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-success text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Auspicious</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for chaughadiya in panchang_data.chaughadiya.day_chaughadiya %}
+                                    <tr class="{% if chaughadiya.auspicious %}auspicious{% else %}inauspicious{% endif %}">
+                                        <td>{{ chaughadiya.type|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.start|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.end|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.auspicious|yesno:"Yes,No" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4">No Day Chaughadiya available</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h4 class="text-center">Night Chaughadiya</h4>
+                        <div class="table-responsive">
+                            <table class="table table-bordered  table-warning text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>Start Time</th>
+                                        <th>End Time</th>
+                                        <th>Auspicious</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for chaughadiya in panchang_data.chaughadiya.night_chaughadiya %}
+                                    <tr class="{% if chaughadiya.auspicious %}auspicious{% else %}inauspicious{% endif %}">
+                                        <td>{{ chaughadiya.type|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.start|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.end|default:"N/A" }}</td>
+                                        <td>{{ chaughadiya.auspicious|yesno:"Yes,No" }}</td>
+                                    </tr>
+                                    {% empty %}
+                                    <tr><td colspan="4">No Night Chaughadiya available</td></tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Add Place Modal -->
+                <div class="modal fade" id="addPlaceModal" tabindex="-1" aria-labelledby="addPlaceModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addPlaceModalLabel">Add New Place</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="addPlaceForm">
+                                    <div class="mb-3">
+                                        <label for="place_name" class="form-label">Place Name</label>
+                                        <input type="text" class="form-control" id="place_name" required>
+                                        <div class="error-message" id="place_name_error"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="place_latitude" class="form-label">Latitude (e.g., 28.7041)</label>
+                                        <input type="number" step="any" class="form-control" id="place_latitude" required>
+                                        <div class="error-message" id="place_latitude_error"></div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="place_longitude" class="form-label">Longitude (e.g., 77.1027)</label>
+                                        <input type="number" step="any" class="form-control" id="place_longitude" required>
+                                        <div class="error-message" id="place_longitude_error"></div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Save Place</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for AJAX -->
+    <script>
+        function getCsrfToken() {
+            return document.querySelector('meta[name="csrf-token"]')?.content || 
+                   document.querySelector('input[name="csrfmiddlewaretoken"]').value;
+        }
+
+        document.getElementById('place_id').addEventListener('change', function() {
+            const placeId = this.value;
+            if (placeId) {
+                fetch(`/kundali/get-place/${placeId}/`, {
+                    method: 'GET',
+                    headers: {
+                        'X-CSRFToken': getCsrfToken()
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok: ' + response.statusText);
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.error) {
+                        alert(data.error);
+                        document.getElementById('latitude').value = '';
+                        document.getElementById('longitude').value = '';
+                    } else {
+                        document.getElementById('latitude').value = data.latitude;
+                        document.getElementById('longitude').value = data.longitude;
+                    }
+                })
+                .catch(error => {
+                    console.error('Fetch error:', error);
+                    alert('Error fetching place details: ' + error.message);
+                });
+            } else {
+                document.getElementById('latitude').value = '';
+                document.getElementById('longitude').value = '';
+            }
+        });
+
+        document.getElementById('addPlaceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('place_name').value.trim();
+            const latitude = document.getElementById('place_latitude').value;
+            const longitude = document.getElementById('place_longitude').value;
+
+            // Clear previous errors
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.style.display = 'none';
+                el.textContent = '';
+            });
+
+            // Client-side validation
+            let valid = true;
+            if (!name) {
+                document.getElementById('place_name_error').textContent = 'Place name is required.';
+                document.getElementById('place_name_error').style.display = 'block';
+                valid = false;
+            }
+            if (!latitude || isNaN(latitude) || latitude < -90 || latitude > 90) {
+                document.getElementById('place_latitude_error').textContent = 'Enter a valid latitude (-90 to 90).';
+                document.getElementById('place_latitude_error').style.display = 'block';
+                valid = false;
+            }
+            if (!longitude || isNaN(longitude) || longitude < -180 || longitude > 180) {
+                document.getElementById('place_longitude_error').textContent = 'Enter a valid longitude (-180 to 180).';
+                document.getElementById('place_longitude_error').style.display = 'block';
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            fetch('{% url "add_place" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-CSRFToken': getCsrfToken()
+                },
+                body: new URLSearchParams({
+                    'place_name': name,
+                    'latitude': latitude,
+                    'longitude': longitude
+                })
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Network response was not ok: ' + response.statusText);
+                return response.json();
+            })
+            .then(data => {
+                if (data.status === 'success') {
+                    const select = document.getElementById('place_id');
+                    const option = new Option(data.place_name, data.place_id, true, true);
+                    select.appendChild(option);
+                    document.getElementById('latitude').value = latitude;
+                    document.getElementById('longitude').value = longitude;
+                    bootstrap.Modal.getInstance(document.getElementById('addPlaceModal')).hide();
+                    document.getElementById('addPlaceForm').reset();
+                } else {
+                    alert(data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Add place error:', error);
+                alert('Error adding place: ' + error.message);
+            });
+        });
+    </script>
+{% endblock %}

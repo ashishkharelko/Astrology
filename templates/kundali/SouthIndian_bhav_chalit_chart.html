@@ -1,0 +1,165 @@
+{% load static custom_tags %}
+{% comment %} <h3 class="text-center">South Indian Nirayana Bhav Chalit Chart</h3><br> {% endcomment %}
+<div class="svg-container" data-name="{{ form_data.name|escapejs }}">
+<svg id="south-indian-bhav-chalit-svg" class="horoscope-svg" width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer Border -->
+        <rect x="0" y="0" width="300" height="300" stroke="black" stroke-width="2" fill="none"/>
+
+        <!-- 4x4 Grid for South Indian Chart -->
+        <!-- Row 1 -->
+        <rect x="75" y="0" width="75" height="75" fill="#FFD700" stroke="black" stroke-width="1"/>
+        <rect x="150" y="0" width="75" height="75" fill="#98FB98" stroke="black" stroke-width="1"/>
+        <rect x="225" y="0" width="75" height="75" fill="#ADD8E6" stroke="black" stroke-width="1"/>
+        <!-- Row 2 -->
+        <rect x="0" y="75" width="75" height="75" fill="#FFB6C1" stroke="black" stroke-width="1"/>
+        <rect x="225" y="75" width="75" height="75" fill="#DDA0DD" stroke="black" stroke-width="1"/>
+        <!-- Row 3 -->
+        <rect x="0" y="150" width="75" height="75" fill="#F0E68C" stroke="black" stroke-width="1"/>
+        <rect x="225" y="150" width="75" height="75" fill="#87CEFA" stroke="black" stroke-width="1"/>
+        <!-- Row 4 -->
+        <rect x="0" y="225" width="75" height="75" fill="#FFA07A" stroke="black" stroke-width="1"/>
+        <rect x="75" y="225" width="75" height="75" fill="#B0E0E6" stroke="black" stroke-width="1"/>
+        <rect x="150" y="225" width="75" height="75" fill="#E6E6FA" stroke="black" stroke-width="1"/>
+        <rect x="225" y="225" width="75" height="75" fill="#F5DEB3" stroke="black" stroke-width="1"/>
+        <!-- Center Rect for Personal Info -->
+        
+        <rect x="75" y="75" width="150" height="150" fill="none" stroke="black" stroke-width="1"/>
+        <text x="145" y="90" font-size="12" fill="purple" font-weight="bold" text-anchor="middle">भाव-चालित कुंडली </text>
+        <text x="145" y="110" font-size="12" fill="red" font-weight="bold" text-anchor="middle">{{ form_data.name|default:'N/A' }}</text>
+       <text x="145" y="125" font-size="10" fill="red" font-weight="bold" text-anchor="middle">{{ form_data.dob|format_date_brit|default:'N/A' }}</text>
+        <text x="145" y="140" font-size="10" fill="red" font-weight="bold" text-anchor="middle">{{ form_data.tob|default:'N/A' }}</text>
+        <text x="145" y="155" font-size="10" fill="red" font-weight="bold" text-anchor="middle">{{ form_data.gender|default:'N/A' }}</text>
+        <text x="145" y="170" font-size="10" fill="red" font-weight="bold" text-anchor="middle">{{ form_data.place|default:'N/A' }}</text>
+        <text x="145" y="185" font-size="10" fill="red" font-weight="bold" text-anchor="middle">Lat : {% if form_data.latitude|floatformat:4 != "" %}({{ form_data.latitude|dms:"lat" }}){% endif %}</text>
+        <text x="145" y="200" font-size="10" fill="red" font-weight="bold" text-anchor="middle">Long : {% if form_data.longitude|floatformat:4 != "" %}({{ form_data.longitude|dms:"lon" }}){% endif %}</text>
+        <!-- Rashi Data -->
+        
+        <text x="113" y="20" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.1.rashi|extract_house_number }}</text>
+        <text x="180" y="20" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.2.rashi|extract_house_number }}</text>
+        <text x="260" y="20" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.3.rashi|extract_house_number }}</text>
+        <text x="260" y="95" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.4.rashi|extract_house_number }}</text>
+        <text x="260" y="170" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.5.rashi|extract_house_number }}</text>
+        <text x="260" y="240" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.6.rashi|extract_house_number }}</text>
+        <text x="180" y="240" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.7.rashi|extract_house_number }}</text>
+        <text x="113" y="240" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.8.rashi|extract_house_number }}</text>
+        <text x="35" y="240" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.9.rashi|extract_house_number }}</text>
+        <text x="35" y="170" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.10.rashi|extract_house_number }}</text>
+        <text x="35" y="95" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.11.rashi|extract_house_number }}</text>
+        <text x="35" y="20" font-size="15" fill="blue" font-weight="bold" text-anchor="middle">{{ house_data.12.rashi|extract_house_number }}</text>
+        
+        <!-- Planets -->
+        <text x="113" y="30" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.1.planets %}
+            <tspan x="113" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="180" y="30" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.2.planets %}
+            <tspan x="180" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="260" y="30" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.3.planets %}
+            <tspan x="260" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="260" y="105" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.4.planets %}
+            <tspan x="260" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="260" y="180" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.5.planets %}
+            <tspan x="260" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="260" y="250" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.6.planets %}
+            <tspan x="260" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="180" y="250" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.7.planets %}
+            <tspan x="180" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="113" y="250" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.8.planets %}
+            <tspan x="113" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="35" y="250" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.9.planets %}
+            <tspan x="35" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="35" y="180" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.10.planets %}
+            <tspan x="35" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="35" y="105" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.11.planets %}
+            <tspan x="35" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+        <text x="35" y="30" font-size="10" fill="green" font-weight="bold" text-anchor="middle">
+            {% for planet in house_data.12.planets %}
+            <tspan x="40" dy="10">{{planet.name}} {{ planet.degree }}°{{ planet.minutes }}'
+                <title>{{ planet.name }}: {{ planet.degree }}°{{ planet.minutes }}'</title>
+            </tspan>
+            {% endfor %}
+        </text>
+    </svg>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+    document.querySelector('.svg-container').addEventListener('contextmenu', function(event) {
+        event.preventDefault();
+        const container = document.querySelector('.svg-container');
+        const rawName = container.dataset.name || 'default';
+        const sanitizedName = rawName.replace(/[^a-zA-Z0-9\s-]/g, '_').replace(/\s+/g, '_').substring(0, 50);
+        const filename = `${sanitizedName}_south_indian_bhav_chalit_chart.jpg`;
+        
+        html2canvas(container, {
+            backgroundColor: '#ffffff',
+            scale: 2,
+            useCORS: true,
+            allowTaint: true
+        }).then(canvas => {
+            const jpgData = canvas.toDataURL('image/jpeg', 0.9);
+            const link = document.createElement('a');
+            link.href = jpgData;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }).catch(error => {
+            console.error('Error capturing chart:', error);
+            alert('Failed to download chart. Please try again.');
+        });
+    });
+</script>
